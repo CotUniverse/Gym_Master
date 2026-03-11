@@ -1,8 +1,3 @@
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.*;
-
 public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
     private final int counter;
     String coach;

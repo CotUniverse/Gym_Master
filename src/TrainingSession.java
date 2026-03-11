@@ -8,6 +8,8 @@ public class TrainingSession {
     //время начала занятия
     private TimeOfDay timeOfDay;
 
+    CounterOfTrainings counter;
+
     public TrainingSession(Group group, Coach coach, DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         this.group = group;
         this.coach = coach;
@@ -29,5 +31,13 @@ public class TrainingSession {
 
     public TimeOfDay getTimeOfDay() {
         return timeOfDay;
+    }
+
+    @Override
+    public String toString() {
+        return  "Тренировка " + group.getTitle() + " Ф.И.О "
+                + coach.getSurname() + " "
+                + coach.getName() + " "
+                + coach.getMiddleName();
     }
 }
