@@ -36,13 +36,13 @@ public class Timetable {
     }
 
     public HashMap<String, Integer> countTrainingsForCoaches() {
-        for (Map.Entry<DayOfWeek, TreeMap<TimeOfDay, ArrayList<String>>> weekSchedule : timetable.entrySet()) {
-            for (Map.Entry<TimeOfDay, ArrayList<String>> daySchedule : weekSchedule.getValue().entrySet()) {
-                for (String session : daySchedule.getValue()) {
+        for (TreeMap<TimeOfDay, ArrayList<String>> daySchedule : timetable.values()) {
+            for (ArrayList<String> sessions : daySchedule.values()) {
+                for (String session : sessions) {
                     String[] parts = session.split("Ф.И.О");
                     for (int i = 1; i < parts.length; i++) {
-                        countTrainingsTable.put(parts[i].trim(),
-                                countTrainingsTable.getOrDefault(parts[i].trim(), 0) + 1);
+                        String coach = parts[i].trim();
+                        countTrainingsTable.put(coach, countTrainingsTable.getOrDefault(coach, 0) + 1);
                     }
                 }
             }
